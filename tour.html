@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Afterlight · Can the film finish?</title>
+<style>
+@font-face{font-family:DM;src:url(fonts/dm-sans.woff2)}
+@font-face{font-family:F;src:url(fonts/fraunces.woff2)}
+body{font:16px/1.5 DM,system-ui,sans-serif;margin:auto;padding:0 5vw 4rem;max-width:1030px;background:#f9f6e9;color:#191d37}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.25rem}
+header strong{font:580 30px F,serif;letter-spacing:-1.3px}strong:before{content:"";display:inline-block;width:30px;height:16px;background:#ed5c32;border-radius:16px 16px 0 0;border-bottom:4px double #f9f6e9;margin-right:8px}
+a,summary{cursor:pointer;color:#192043;font-weight:700;text-underline-offset:.18em}
+video{width:100%;display:block;background:#181b31;border-radius:14px;aspect-ratio:16/9}
+nav{flex-wrap:wrap;justify-content:flex-start}
+nav a:first-child{color:#fff;background:#1b213b;border-radius:36px;padding:.88em 1.4em;text-decoration:none}
+details{max-width:71ch;line-height:1.6;margin-block:1.35em}footer{border-top:1px solid #ccc9bf;color:#4b4b58;font-size:.89em;padding-top:1em}footer p{max-width:94ch}</style></head>
+<body><header><strong>Afterlight</strong><a href="https://github.com/aliiqbal24/afterlight">Source ↗</a></header>
+<main><video controls playsinline preload="metadata" src="afterlight.mp4" poster="poster.png" aria-label="Will the battery last until the credits? A 78-second walkthrough"><track kind="captions" srclang="en" label="English" src="afterlight.vtt"></video>
+<nav><a href="./">Plan a screening →</a><a href="https://github.com/aliiqbal24/afterlight/blob/main/examples/Monday.pdf">Crew sheet ↗</a></nav>
+<details><summary>Read the transcript</summary><p>The projector goes dark, 21 minutes before the ending. Could you spot that problem a week before the show? Afterlight plans outdoor movie nights on solar power. Paste a gear note into Affine, trained on Bittensor subnet 120. Reading it took about ten seconds on a local CPU. Affine picked our measured load over the projector rating. Missing watt hours? That kit stays on hold. Check the numbers, then apply. Here in Los Angeles, a 102-minute film fits on Sunday. But our venue is only free on Monday. The latest forecast alone gives us 136 minutes. Afterlight checks three real forecasts from Zeus, on Bittensor subnet 18. It takes the dimmest day and leaves a buffer for clouds. Now we have just 81 minutes. One change saves the screening. Start the day at 20% charge instead of ten. But does being cautious actually help? We checked 30 station days against sunlight measured on the ground. With this kit, two false yeses became zero. The cost? We passed up eight nights that could have worked. Inspect the misses, adjust your buffer, and print a plan for the crew. Afterlight. Check the charge before you invite the crowd.</p></details></main>
+<footer><p>Recorded with the December 2026 archive and synthetic narration. The browser replays three kit notes. The source package includes the local inference workflow.</p>
+<p>Forecast graphics adapted from <a href="https://huggingface.co/datasets/orpheus-zeus/Zeus-API-forecasts">Ørpheus AI / Zeus</a> under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Changes include selected grid cells, daily totals and plots. Ground readings from <a href="https://gml.noaa.gov/grad/surfrad/">NOAA SURFRAD</a>. Kit extraction by <a href="https://huggingface.co/affine-sn120/Affine-I-9B">Affine-I-9B</a>.</p></footer></body></html>

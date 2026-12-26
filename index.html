@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Afterlight · Solar cinema planner</title><meta name="description" content="Find a screening night for an off-grid projector from real Bittensor solar forecasts. Test decisions against NOAA, compare the kit and print a crew sheet."><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="bar wrap">
+<a class="logo" href="#planner" aria-label="Afterlight planner"><svg width="44" height="38" viewBox="0 0 44 38" aria-hidden="true"><path d="M3 21a19 19 0 0 1 38 0Z" fill="#e55b31"/><path stroke="currentColor" stroke-width="3.5" d="M2 25h40 M7 30h30M15 35h14"/></svg>Afterlight</a>
+<nav><a href="#evidence">Field check</a><button class="plain" id="about">Method</button><button class="dark" id="print">Print plan <span>↗</span></button></nav>
+</div></header>
+<main class="wrap" id="planner">
+<div class="intro"><div><div class="tag" id="week">FORECAST REPLAY</div><h1>Plan a solar cinema night.</h1></div>
+<label class="picker"><span>Venue</span><select id="place" aria-label="Venue city"></select></label></div>
+<div class="grid"><section class="left" aria-label="Forecast planner">
+<div id="scene">
+<svg aria-hidden="true" id="art" preserveAspectRatio="none" viewBox="0 0 820 340"></svg>
+<div id="outcome" aria-live="polite"></div>
+</div>
+<div class="daystrip" id="days" role="group" aria-label="Night to inspect"></div>
+<div id="explain"></div>
+</section>
+<aside><div class="flex"><h2>Your kit</h2><div class="kit-actions"><button id="readnote">Kit notes</button><button class="plain" id="reset">Reset</button></div></div>
+<div id="inputs"></div><details id="tune"><summary>Reserve, losses &amp; cloud buffer</summary><div id="advanced"></div></details>
+<div class="rule"></div><div id="ledger"></div>
+</aside></div>
+<section class="proof" id="evidence">
+<div class="tag">FIELD CHECK &nbsp; / &nbsp; DEC 12–16, 2026</div>
+<div class="flex"><h2>Would the film have finished?</h2><button class="outline" id="csv">Save evidence CSV ↓</button></div>
+<p>We tested the same kit against sunlight measured at seven US stations. A false yes means the forecast said it would fit, but the measured light fell short in our model.</p>
+<div id="score"></div><p class="note" id="context"></p>
+<details id="records"><summary>Inspect individual station days</summary><div id="results"></div></details>
+</section>
+<section class="source"><div><div class="tag">SOURCE LOG &nbsp; / &nbsp; BITTENSOR SN18</div><h2>Follow the sunlight.</h2>
+<p id="placeinfo"></p></div><div id="provenance"></div></section>
+</main>
+<footer class="wrap">Afterlight &nbsp; · &nbsp; Archive replay. Verify charge and power draw on site. &nbsp; <a href="https://huggingface.co/datasets/orpheus-zeus/Zeus-API-forecasts">Zeus</a> adaptations <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> &nbsp; / &nbsp; <a href="https://gml.noaa.gov/grad/surfrad/">NOAA GML</a> &nbsp; / &nbsp; <a href="tour.html">Watch the tour</a> &nbsp; / &nbsp; <a href="https://github.com/aliiqbal24/afterlight">Source ↗</a></footer>
+<dialog id="method"><form method="dialog"><button class="dark">Close</button></form>
+<div class="tag">METHOD &nbsp; / &nbsp; SN18</div><h2>From sunlight to screen time</h2>
+<p>Each night is a separate trip. Start with the same morning battery level, charge a flat unshaded panel all day, then run the show after dark. Enter the total battery draw including projector, speaker and inverter. Include setup and credits in the runtime.</p>
+<h3>Why three forecasts?</h3>
+<p>Bittensor’s <a href="https://github.com/Orpheus-AI/Zeus">Zeus subnet</a> runs a forecasting competition. We extract the top-ranked solar output at the nearest 0.25° cell from three successive noon UTC runs. Each file spans 15 days and normally becomes public a week later. Five whole local days remain in common. The bundled dates are an archive replay.</p>
+<p>We sum each run’s 24 hourly irradiance values and pick the lowest whole day. The cloud buffer further reduces that amount. Runs may share a miner. Their spread measures disagreement, not a probability or a guaranteed floor.</p>
+<h3>Battery budget</h3>
+<p>Daily Wh/m² ÷ 1,000 × panel W × (1 − loss) × (1 − cloud buffer) gives the estimated charge. We cap total energy at battery capacity, hold back the reserve, divide what remains by draw and round down to complete minutes. Loss covers panel and charging inefficiencies.</p>
+<h3>Where this breaks</h3>
+<p>Weather can change. Terrain, shading, snow, charge-rate limits, cold, standby losses and clouds within one grid cell can all matter. The planner estimates energy only. Check device ratings, actual charge and the venue before committing. Keep a backup plan.</p>
+<h3>Historical field check</h3>
+<p>For each complete local day, we replace the forecast with integrated <a href="https://gml.noaa.gov/aftp/data/radiation/surfrad/Boulder_CO/README_SURFRAD.txt">NOAA SURFRAD</a> downwelling solar observations. Only days with 1,440 valid minutes are used. We clamp negative nighttime noise to zero. The observed scenario uses the same kit and system losses with no forecast buffer. This is a small retrospective comparison, not a physical projector test.</p>
+</dialog>
+<dialog id="intake" aria-labelledby="noteTitle">
+<form method="dialog"><button class="plain">Close ×</button></form>
+<div class="tag">OFFLINE EXTRACTION · SN120</div><h2 id="noteTitle">Read a kit note</h2>
+<p id="mode">Review a saved result from Affine, a language model trained on Bittensor. Highlighted quantities feed the planner only after you approve.</p>
+<div id="choices" role="group" aria-label="Sample kit notes"><button>Hillside</button><button>Library van</button><button>Courtyard</button></div>
+<button class="plain" id="local" hidden>+ Paste own note</button>
+<div id="paste" hidden><label for="request">Kit note · local CPU only</label><textarea id="request" rows="4" maxlength="1400"></textarea><button id="extract" class="outline">Read with Affine</button></div>
+<div id="original"></div>
+<dl id="matches"></dl>
+<div id="decision" role="status"></div>
+<div class="flex"><button id="applynote" class="dark">Use these values</button><button class="plain" id="own">Open JSON</button></div>
+<input type="file" id="upload" accept=".json,application/json" hidden>
+<details><summary>Use your own note locally</summary>
+<p>Run <code>tools/intake.py</code> from the source package with the pinned Affine GGUF file and llama-completion. Open its JSON output here. The browser checks units and exact excerpts. Review what each number means. The JSON is local and unsigned.</p>
+<p>These three fictional notes use real model results saved for offline replay. The static page does not run inference. <a href="https://huggingface.co/affine-sn120/Affine-I-9B" target="_blank" rel="noopener">Model card ↗</a></p></details>
+</dialog>
+<script src="sun.js"></script><script src="reference.js"></script><script src="stations.js"></script><script src="planner.js"></script><script src="art.js"></script><script src="app.js"></script><script src="intakes.js"></script><script src="review.js"></script></body></html>
