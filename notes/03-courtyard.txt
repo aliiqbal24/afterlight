@@ -1,0 +1,1 @@
+Courtyard outdoor show. Total time 145 minutes and measured battery draw 180 W. We have a 200 W solar panel and will start at 25% charge. The battery label reads 60 Ah but gives no voltage. The inverter is rated 600 W. Can we run the show?

@@ -1,0 +1,1 @@
+Library van booking. The big panel was returned. We are taking a 120 W solar panel, and the 400 Wh battery will leave at 30% charge. Its outlet can supply 300 W, but the total load actually measured at the pack is 110 W. All in, allow 90 minutes for setup and the short films.
